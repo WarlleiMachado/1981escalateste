@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const AuthController_1 = require("../controllers/AuthController");
+const router = (0, express_1.Router)();
+router.post('/register', AuthController_1.register);
+router.post('/login', AuthController_1.login);
+router.post('/google', AuthController_1.loginWithGoogle);
+router.post('/magic-request', AuthController_1.requestMagicLink);
+router.post('/magic-login', AuthController_1.loginWithMagicLink);
+exports.default = router;

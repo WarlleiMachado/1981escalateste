@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Open+Sans:wght@300..800&family=Oswald:wght@200..700&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <!-- Primary Meta Tags -->
+  <title>Fonte de Vida | Igreja</title>
+  <meta name="title" content="Fonte de Vida | Igreja" />
+  <meta name="description"
+    content="App oficial da Igreja Fonte de Vida. Acompanhe cultos, eventos, pedidos de oração, Jornada Vida e muito mais. Água viva para uma vida plena." />
+  <meta name="author" content="Igreja Fonte de Vida" />
+  <meta name="keywords"
+    content="igreja, fonte de vida, cultos, eventos, oração, bíblia, ministérios, comunidade cristã" />
+
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#d4a21c" />
+  <meta name="msapplication-TileColor" content="#d4a21c" />
+
+  <!-- iOS Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Fonte de Vida" />
+  <link rel="apple-touch-icon" href="/icon.png" />
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/icon.png" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fontedevida.app/" />
+  <meta property="og:title" content="Fonte de Vida | Igreja" />
+  <meta property="og:description"
+    content="App oficial da Igreja Fonte de Vida. Acompanhe cultos, eventos, pedidos de oração e muito mais." />
+  <meta property="og:image" content="https://fontedevida.app/og-image.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://fontedevida.app/" />
+  <meta name="twitter:title" content="Fonte de Vida | Igreja" />
+  <meta name="twitter:description"
+    content="App oficial da Igreja Fonte de Vida. Acompanhe cultos, eventos, pedidos de oração e muito mais." />
+  <meta name="twitter:image" content="https://fontedevida.app/og-image.png" />
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(registration => {
+            console.log('SW registered:', registration);
+          })
+          .catch(error => {
+            console.log('SW registration failed:', error);
+          });
+      });
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model SystemSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  password     String
+  role         String    @default("visitor")
+  pastorType   String?
+  lastActiveAt DateTime?
+  avatar       String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model AnonymousSession {
+  id           String   @id
+  lastActiveAt DateTime @default(now())
+  createdAt    DateTime @default(now())
+}
+
+model MediaAsset {
+  id           String   @id @default(uuid())
+  type         String
+  source       String
+  originalName String
+  filename     String
+  ext          String
+  mime         String
+  size         Int
+  hash         String
+  url          String
+  createdBy    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+model Ministry {
+  id          String       @id @default(uuid())
+  name        String
+  description String?
+  leaderName  String?
+  departments Department[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Department {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  leaderName  String?
+  ministryId  String
+  ministry    Ministry @relation(fields: [ministryId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model LeaderRequest {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String
+  ministry  String
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,32 @@
+
+> vite_react_shadcn_ts@0.0.0 build
+> vite build
+
+[36mvite v5.4.19 [32mbuilding for production...[36m[39m
+transforming...
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[32m✓[39m 3837 modules transformed.
+[31mx[39m Build failed in 6.77s
+[31merror during build:
+[31msrc/components/painel-pastoral/modals/MemberHistoryModal.tsx (4:9): "useAppointmentContext" is not exported by "src/contexts/painel-pastoral/AppointmentContext.tsx", imported by "src/components/painel-pastoral/modals/MemberHistoryModal.tsx".[31m
+file: [36mE:/Organize/Organize/frontend/src/components/painel-pastoral/modals/MemberHistoryModal.tsx:4:9[31m
+[33m
+2: import { Member, Appointment } from '../../../types/painel-pastoral';
+3: import Modal from '../shared/Modal';
+4: import { useAppointmentContext } from '../../../contexts/painel-pastoral/AppointmentContext';
+            ^
+5: import { format } from 'date-fns';
+6: import { ptBR } from 'date-fns/locale';
+[31m
+    at getRollupError (file:///E:/Organize/Organize/frontend/node_modules/rollup/dist/es/shared/parseAst.js:395:41)
+    at error (file:///E:/Organize/Organize/frontend/node_modules/rollup/dist/es/shared/parseAst.js:391:42)
+    at Module.error (file:///E:/Organize/Organize/frontend/node_modules/rollup/dist/es/shared/node-entry.js:15535:16)
+    at Module.traceVariable (file:///E:/Organize/Organize/frontend/node_modules/rollup/dist/es/shared/node-entry.js:15984:29)
+    at ModuleScope.findVariable (file:///E:/Organize/Organize/frontend/node_modules/rollup/dist/es/shared/node-entry.js:13770:39)
+    at ReturnValueScope.findVariable (file:///E:/Organize/Organize/frontend/node_modules/rollup/dist/es/shared/node-entry.js:5252:38)
+    at FunctionBodyScope.findVariable (file:///E:/Organize/Organize/frontend/node_modules/rollup/dist/es/shared/node-entry.js:5252:38)
+    at Identifier.bind (file:///E:/Organize/Organize/frontend/node_modules/rollup/dist/es/shared/node-entry.js:5035:40)
+    at CallExpression.bind (file:///E:/Organize/Organize/frontend/node_modules/rollup/dist/es/shared/node-entry.js:2855:23)
+    at CallExpression.bind (file:///E:/Organize/Organize/frontend/node_modules/rollup/dist/es/shared/node-entry.js:11235:15)[39m

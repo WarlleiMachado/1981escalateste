@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const MediaController_1 = require("../controllers/MediaController");
+const router = (0, express_1.Router)();
+router.get('/', MediaController_1.listMedia);
+router.get('/:id', MediaController_1.getMedia);
+router.post('/upload', MediaController_1.mediaAuthGuard, MediaController_1.uploadMiddleware, MediaController_1.uploadMedia);
+router.post('/add-url', MediaController_1.mediaAuthGuard, MediaController_1.addByUrl);
+router.delete('/:id', MediaController_1.mediaAuthGuard, MediaController_1.deleteMedia);
+exports.default = router;

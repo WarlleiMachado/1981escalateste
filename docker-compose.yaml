@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        - VITE_API_URL=https://laranjeiras.fontedevida.org
+        - VITE_GOOGLE_CLIENT_ID=1031356016702-pa0pl9rouuu08hfve596kkve19712vn0.apps.googleusercontent.com
+    ports:
+      - "4000:80"
+    environment:
+      - VITE_API_URL=https://laranjeiras.fontedevida.org
+      - VITE_GOOGLE_CLIENT_ID=1031356016702-pa0pl9rouuu08hfve596kkve19712vn0.apps.googleusercontent.com
+    depends_on:
+      - backend
+    restart: always
+
+  backend:
+    build: ./backend
+    ports:
+      - "4001:3001"
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - SMTP_PASS=${SMTP_PASS}
+      - PORT=3001
+      - FRONTEND_URL=https://laranjeiras.fontedevida.org
+      - GOOGLE_CLIENT_ID=1031356016702-pa0pl9rouuu08hfve596kkve19712vn0.apps.googleusercontent.com
+      - SMTP_HOST=smtp.gmail.com
+      - SMTP_PORT=587
+      - SMTP_USER=machado.warllei@gmail.com
+    depends_on:
+      - db
+    restart: always
+
+  db:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "|Creativ&2016"
+      POSTGRES_DB: organize_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  postgres_data:
+  
+  
+  
+
+
